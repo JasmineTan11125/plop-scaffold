@@ -1,5 +1,5 @@
 import { print } from '../../utils/print'
-import { getPckJson } from '../../utils/get-version'
+import { getPckJson } from '../../utils/get-pck-json'
 import { CONFIG_FILE_NAME } from '../../constants'
 
 export function helpInit() {

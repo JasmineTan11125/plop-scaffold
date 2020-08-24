@@ -15,11 +15,7 @@ export function runInit() {
     print(`Folder already has a configuration file`, 'error')
     print.newline()
   } else {
-    const source = path.join(
-      distPath,
-      'templates/commands/init/templates/',
-      CONFIG_FILE_NAME
-    )
+    const source = path.join(distPath, 'templates/init/', CONFIG_FILE_NAME)
     const destination = pathJoin(cwd, CONFIG_FILE_NAME)
 
     let didCopyFile = false
