@@ -1,76 +1,15 @@
 import chalk from 'chalk'
-import { getPckJson } from './get-version'
+import { getPckJson } from './get-pck-json'
 
 export const newline = () => {
   print('  ')
 }
 
-export const titleWithCommand = (command?: string) => {
-  const { name } = getPckJson()
-  const title = chalk.white(`${name}`)
-  const suffixText = command ? chalk.blueBright(command) : ' '
-
-  print(`${title} ${suffixText}`)
-}
-
-export const titleWithSuffix = (suffix?: string) => {
-  const { name } = getPckJson()
-  const title = chalk.white(`${name}`)
-  const suffixText = suffix ? chalk.white(suffix) : ' '
-
-  print(`${title} ${suffixText}`)
-}
-
-export const title = () => {
+export const title = (text = '') => {
   const { name } = getPckJson()
   const title = chalk.white(`${name}`)
 
-  print(`${title}`)
-}
-
-export const subtitle = (name: string) => {
-  const subtitle = chalk.white(`${name}`)
-
-  print(subtitle)
-}
-
-export type BorderType = '_' | '-' | string
-
-export type BorderProps =
-  | number
-  | {
-      text?: string
-      length?: number
-      type?: string
-    }
-
-const renderBorder = (length: number, type: BorderType) => {
-  let border = ''
-  for (let i = 0; i < length; i++) {
-    border = `${border}${type}`
-  }
-
-  return border
-}
-
-export const border = (props: BorderProps, type: BorderType = '-') => {
-  let borderLine = ''
-  let text = ''
-
-  if (typeof props === 'number') {
-    borderLine = renderBorder(props, type)
-  } else {
-    text = props.text || ''
-    const length = props.length || (text ? text.length : 0)
-
-    borderLine = renderBorder(length, props.type || type)
-  }
-
-  if (text) {
-    print(text)
-  }
-
-  print(borderLine)
+  print(`${title} ${text}`)
 }
 
 export const task = (text: string) => {
@@ -111,10 +50,6 @@ export const print = (source: any, type: PrintType = 'log') => {
 
 print.newline = newline
 print.title = title
-print.titleWithCommand = titleWithCommand
-print.titleWithSuffix = titleWithSuffix
-print.border = border
 print.task = task
 print.success = success
 print.failure = failure
-print.subtitle = subtitle

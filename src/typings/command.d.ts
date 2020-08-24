@@ -1,4 +1,4 @@
-type CommandTypes =
+type Command =
   | 'init'
   | 'react'
   | 'project-cli'

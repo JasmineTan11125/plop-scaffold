@@ -1,0 +1,53 @@
+import chalk from 'chalk'
+import { getPckJson } from './get-pck-json'
+
+export const newline = () => {
+  print('  ')
+}
+
+export const title = (text = '') => {
+  const { name } = getPckJson()
+  const title = chalk.white(`${name}`)
+
+  print(`${title} ${text}`)
+}
+
+export const task = (text) => {
+  print(`${chalk.grey(text)}`)
+}
+
+export const success = (text) => {
+  print(`${chalk.greenBright(text)}`)
+}
+
+export const failure = (text) => {
+  print(`${chalk.redBright(text)}`)
+}
+
+export const print = (source, type) => {
+  switch (type) {
+    case 'error':
+      // eslint-disable-next-line no-console
+      console.log(`${chalk.yellow(source)}`)
+      break
+    case 'warn':
+      // eslint-disable-next-line no-console
+      console.log(`${chalk.red(source)}`)
+      break
+    case 'info':
+      // eslint-disable-next-line no-console
+      console.log(`${chalk.blue(source)}`)
+      break
+    case 'log':
+    default:
+      // eslint-disable-next-line no-console
+      console.log(source)
+      break
+  }
+}
+
+print.newline = newline
+print.title = title
+print.task = task
+print.success = success
+print.failure = failure

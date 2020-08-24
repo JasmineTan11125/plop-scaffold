@@ -1,6 +1,6 @@
 import { getShared } from './shared'
 
-export function getConfigFile(name: CommandTypes) {
+export function getConfigFile(name: Command) {
   const { configPath } = getShared()
   let fileConfig = {}
 
